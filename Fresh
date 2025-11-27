@@ -1,0 +1,246 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+local SoundService = game:GetService("SoundService")
+
+-- Create button click sound
+local ButtonSound = Instance.new("Sound")
+ButtonSound.Name = "ButtonClickSound"
+ButtonSound.SoundId = "rbxassetid://6895079853"
+ButtonSound.Volume = 0.5
+ButtonSound.Parent = SoundService
+
+-- Create main GUI
+local GUI = Instance.new("ScreenGui")
+GUI.Name = "FreshLibrary"
+GUI.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- Remove if exists
+if CoreGui:FindFirstChild("FreshLibrary") then
+    CoreGui:FindFirstChild("FreshLibrary"):Destroy()
+end
+
+GUI.Parent = CoreGui
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 500, 0, 350)
+MainFrame.Position = UDim2.new(0.5, -250, 0.5, -175)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = GUI
+
+-- Main Frame Shadow
+local Shadow = Instance.new("ImageLabel")
+Shadow.Name = "Shadow"
+Shadow.Size = UDim2.new(1, 10, 1, 10)
+Shadow.Position = UDim2.new(0, -5, 0, -5)
+Shadow.BackgroundTransparency = 1
+Shadow.Image = "rbxassetid://1316045217"
+Shadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+Shadow.ImageTransparency = 0.8
+Shadow.ScaleType = Enum.ScaleType.Slice
+Shadow.SliceCenter = Rect.new(10, 10, 118, 118)
+Shadow.Parent = MainFrame
+
+-- Rounded Corners
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 12)
+Corner.Parent = MainFrame
+
+-- Header
+local Header = Instance.new("Frame")
+Header.Name = "Header"
+Header.Size = UDim2.new(1, 0, 0, 45)
+Header.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Header.BorderSizePixel = 0
+Header.Parent = MainFrame
+
+local HeaderCorner = Instance.new("UICorner")
+HeaderCorner.CornerRadius = UDim.new(0, 12)
+HeaderCorner.Parent = Header
+
+-- Header Gradient
+local HeaderGradient = Instance.new("UIGradient")
+HeaderGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(45, 45, 45)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 30, 30))
+})
+HeaderGradient.Rotation = 90
+HeaderGradient.Parent = Header
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1, -120, 0, 25)
+Title.Position = UDim2.new(0, 15, 0, 5)
+Title.BackgroundTransparency = 1
+Title.Text = "Fresh Library"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+Title.Font = Enum.Font.GothamBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Header
+
+-- Subtitle
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Name = "Subtitle"
+Subtitle.Size = UDim2.new(1, -120, 0, 15)
+Subtitle.Position = UDim2.new(0, 15, 0, 27)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Text = "Premium Script Hub"
+Subtitle.TextColor3 = Color3.fromRGB(180, 180, 180)
+Subtitle.TextSize = 11
+Subtitle.Font = Enum.Font.Gotham
+Subtitle.TextXAlignment = Enum.TextXAlignment.Left
+Subtitle.Parent = Header
+
+-- Close Button
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "Close"
+CloseButton.Size = UDim2.new(0, 32, 0, 32)
+CloseButton.Position = UDim2.new(1, -37, 0, 6)
+CloseButton.BackgroundColor3 = Color3.fromRGB(230, 70, 70)
+CloseButton.BorderSizePixel = 0
+CloseButton.Text = "×"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 20
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Parent = Header
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 8)
+CloseCorner.Parent = CloseButton
+
+-- Close Button Hover Effect
+CloseButton.MouseEnter:Connect(function()
+    TweenService:Create(CloseButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(255, 90, 90)}):Play()
+end)
+
+CloseButton.MouseLeave:Connect(function()
+    TweenService:Create(CloseButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(230, 70, 70)}):Play()
+end)
+
+-- Hide Button
+local HideButton = Instance.new("TextButton")
+HideButton.Name = "Hide"
+HideButton.Size = UDim2.new(0, 32, 0, 32)
+HideButton.Position = UDim2.new(1, -74, 0, 6)
+HideButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+HideButton.BorderSizePixel = 0
+HideButton.Text = "−"
+HideButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+HideButton.TextSize = 20
+HideButton.Font = Enum.Font.GothamBold
+HideButton.Parent = Header
+
+local HideCorner = Instance.new("UICorner")
+HideCorner.CornerRadius = UDim.new(0, 8)
+HideCorner.Parent = HideButton
+
+-- Hide Button Hover Effect
+HideButton.MouseEnter:Connect(function()
+    TweenService:Create(HideButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(100, 100, 100)}):Play()
+end)
+
+HideButton.MouseLeave:Connect(function()
+    TweenService:Create(HideButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(80, 80, 80)}):Play()
+end)
+
+-- Content Area
+local ContentArea = Instance.new("Frame")
+ContentArea.Name = "Content"
+ContentArea.Size = UDim2.new(1, 0, 1, -45)
+ContentArea.Position = UDim2.new(0, 0, 0, 45)
+ContentArea.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+ContentArea.BorderSizePixel = 0
+ContentArea.Parent = MainFrame
+
+local ContentCorner = Instance.new("UICorner")
+ContentCorner.CornerRadius = UDim.new(0, 12)
+ContentCorner.Parent = ContentArea
+
+-- Empty Message
+local EmptyLabel = Instance.new("TextLabel")
+EmptyLabel.Name = "EmptyLabel"
+EmptyLabel.Size = UDim2.new(1, -30, 0, 40)
+EmptyLabel.Position = UDim2.new(0, 15, 0, 20)
+EmptyLabel.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+EmptyLabel.BorderSizePixel = 0
+EmptyLabel.Text = "It's Empty Here."
+EmptyLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+EmptyLabel.TextSize = 16
+EmptyLabel.Font = Enum.Font.Gotham
+EmptyLabel.Parent = ContentArea
+
+local EmptyCorner = Instance.new("UICorner")
+EmptyCorner.CornerRadius = UDim.new(0, 8)
+EmptyCorner.Parent = EmptyLabel
+
+-- Status Label
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Name = "StatusLabel"
+StatusLabel.Size = UDim2.new(1, -30, 0, 25)
+StatusLabel.Position = UDim2.new(0, 15, 0, 75)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Status: Ready to load scripts"
+StatusLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+StatusLabel.TextSize = 14
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatusLabel.Parent = ContentArea
+
+-- Make draggable
+local dragging, dragInput, dragStart, startPos
+Header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+Header.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        local delta = input.Position - dragStart
+        MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+
+-- Button functions with sound
+CloseButton.MouseButton1Click:Connect(function()
+    ButtonSound:Play()
+    TweenService:Create(MainFrame, TweenInfo.new(0.3), {Size = UDim2.new(0, 0, 0, 0)}):Play()
+    wait(0.3)
+    GUI:Destroy()
+end)
+
+HideButton.MouseButton1Click:Connect(function()
+    ButtonSound:Play()
+    if ContentArea.Visible then
+        TweenService:Create(MainFrame, TweenInfo.new(0.3), {Size = UDim2.new(0, 500, 0, 45)}):Play()
+        ContentArea.Visible = false
+        HideButton.Text = "+"
+    else
+        TweenService:Create(MainFrame, TweenInfo.new(0.3), {Size = UDim2.new(0, 500, 0, 350)}):Play()
+        ContentArea.Visible = true
+        HideButton.Text = "−"
+    end
+end)
+
+print("Fresh Library loaded successfully!")
